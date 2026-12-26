@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'admin')",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && $uid !== auth.uid",
+        ".validate": "newData.hasChildren(['username','name','role'])",
+        "role": {
+          ".validate": "newData.val() === 'admin' || newData.val() === 'member'"
+        }
+      }
+    },
+    "products": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'"
+    },
+    "transactions": {
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'admin' || (query.orderByChild === 'cashierUid' && query.equalTo === auth.uid))",
+      "$transactionId": {
+        ".write": "auth != null && !data.exists() && newData.child('cashierUid').val() === auth.uid && root.child('users').child(auth.uid).child('role').val() !== null",
+        ".validate": "newData.hasChildren(['invoice','cashierUid','cashierName','items','total','method','createdAt'])"
+      }
+    }
+  }
+}

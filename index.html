@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#d8edf0">
+  <title>Aplikasir — RAJA BUNGA ANGGREK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <img class="brand-logo" src="rba.jpg" alt="Logo Raja Bunga Anggrek" onerror="this.style.display='none'">
+      <div class="eyebrow">RAJA BUNGA ANGGREK</div><h1>Aplikasir</h1>
+      <p class="muted">Silakan masuk untuk melanjutkan</p>
+      <form id="loginForm">
+        <label>Username<input id="loginUsername" autocomplete="username" placeholder="Masukkan username" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
+        <button class="primary full" type="submit">Masuk <span>→</span></button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+      <small class="muted">Akun hanya dapat dibuat oleh Admin.</small>
+    </div>
+  </section>
+
+  <div id="appView" class="app hidden">
+    <header class="topbar">
+      <div class="brand">
+        <img src="rba.jpg" alt="RBA" onerror="this.style.display='none'">
+        <div><strong>RAJA BUNGA ANGGREK</strong><small>Aplikasir</small></div>
+      </div>
+      <div class="top-center"><span class="live-dot"></span><span id="clock">--:--:-- WIB</span></div>
+      <div class="top-actions">
+        <button id="themeToggle" class="icon-btn" title="Ganti tema" aria-label="Ganti tema">☾</button>
+        <button id="logoutBtn" class="quiet-btn">Keluar</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="user-chip"><div class="avatar" id="avatar">A</div><div><b id="currentName">Admin</b><small id="currentRole">Administrator</small></div></div>
+        <nav>
+          <button class="nav-btn active" data-page="dashboard">▦ <span>Dashboard</span></button>
+          <button class="nav-btn" data-page="pos">＋ <span>Kasir</span></button>
+          <button class="nav-btn" data-page="products">❀ <span>Produk</span></button>
+          <button class="nav-btn" data-page="history">▤ <span>Riwayat Transaksi</span></button>
+          <button class="nav-btn admin-only" data-page="members">♙ <span>Kelola Member</span></button>
+        </nav>
+        <div class="sidebar-foot">Aplikasir <span>•</span> v1.0</div>
+      </aside>
+
+      <main class="main">
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading"><div><div class="eyebrow">RINGKASAN TOKO</div><h2>Dashboard</h2><p class="muted">Selamat datang di Aplikasir.</p></div><span class="date-pill" id="todayLabel"></span></div>
+          <div class="stats">
+            <article class="stat-card"><span class="stat-icon">♧</span><small>Total Produk</small><strong id="statProducts">0</strong></article>
+            <article class="stat-card"><span class="stat-icon">▤</span><small>Transaksi Hari Ini</small><strong id="statTransactions">0</strong></article>
+            <article class="stat-card"><span class="stat-icon">Rp</span><small>Penjualan Hari Ini</small><strong id="statSales">Rp0</strong></article>
+          </div>
+          <div class="panel"><div class="panel-head"><div><h3>Transaksi Terbaru</h3><p class="muted">Aktivitas penjualan terakhir</p></div><button class="text-btn" data-goto="history">Lihat semua →</button></div><div id="recentTransactions" class="table-wrap"><div class="empty">Belum ada transaksi.</div></div></div>
+        </section>
+
+        <section class="page" id="page-pos">
+          <div class="page-heading"><div><div class="eyebrow">POINT OF SALE</div><h2>Kasir</h2><p class="muted">Pilih produk untuk memasukkannya ke keranjang.</p></div></div>
+          <div class="pos-layout">
+            <div class="panel product-panel"><div class="toolbar"><input id="productSearch" placeholder="Cari nama produk…"><span class="muted" id="productCount">0 produk</span></div><div id="posProducts" class="product-grid"><div class="empty">Memuat produk…</div></div></div>
+            <aside class="panel cart-panel">
+              <div class="panel-head"><div><h3>Keranjang</h3><p class="muted"><span id="cartCount">0</span> item</p></div><button id="clearCart" class="text-btn">Kosongkan</button></div>
+              <div id="cartItems" class="cart-items"><div class="empty">Keranjang masih kosong.</div></div>
+              <div class="cart-bottom"><div class="total-line"><span>Subtotal</span><b id="cartSubtotal">Rp0</b></div><div class="total-line grand"><span>Total</span><strong id="cartTotal">Rp0</strong></div><button id="checkoutBtn" class="primary full" disabled>Proses Pembayaran →</button></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-products">
+          <div class="page-heading"><div><div class="eyebrow">KATALOG TOKO</div><h2>Produk</h2><p class="muted">Daftar produk yang tersedia di toko.</p></div><button id="addProductBtn" class="primary admin-only">＋ Tambah Produk</button></div>
+          <div class="panel"><div id="manageProducts" class="product-grid"><div class="empty">Memuat produk…</div></div></div>
+        </section>
+
+        <section class="page" id="page-history">
+          <div class="page-heading"><div><div class="eyebrow">CATATAN PENJUALAN</div><h2>Riwayat Transaksi</h2><p class="muted">Daftar transaksi yang tersimpan.</p></div></div>
+          <div class="panel"><div class="toolbar"><input id="historySearch" placeholder="Cari nomor transaksi / kasir…"></div><div id="historyTable" class="table-wrap"><div class="empty">Belum ada transaksi.</div></div></div>
+        </section>
+
+        <section class="page" id="page-members">
+          <div class="page-heading"><div><div class="eyebrow">MANAJEMEN PENGGUNA</div><h2>Kelola Member</h2><p class="muted">Buat akun kasir untuk staf toko.</p></div><button id="addMemberBtn" class="primary">＋ Buat Member</button></div>
+          <div class="panel"><div id="membersTable" class="table-wrap"><div class="empty">Memuat akun…</div></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="productDialog" class="modal">
+    <form id="productForm" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">KATALOG TOKO</div><h3 id="productDialogTitle">Tambah Produk</h3></div><button type="button" class="icon-btn" data-close="productDialog">×</button></div>
+      <input type="hidden" id="editProductId">
+      <label>Nama Produk<input id="productName" maxlength="90" required placeholder="Contoh: Anggrek Bulan"></label>
+      <label>Deskripsi<textarea id="productDescription" rows="3" maxlength="500" placeholder="Deskripsi singkat produk"></textarea></label>
+      <label>Link Thumbnail/Gambar<input id="productImage" type="url" placeholder="https://…"></label>
+      <label>Harga (Rp)<input id="productPrice" type="number" min="0" step="1" required placeholder="Contoh: 150000"></label>
+      <p id="productFormError" class="error"></p><button class="primary full" type="submit">Simpan Produk</button>
+    </form>
+  </dialog>
+
+  <dialog id="memberDialog" class="modal">
+    <form id="memberForm" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">AKSES KASIR</div><h3>Buat Akun Member</h3></div><button type="button" class="icon-btn" data-close="memberDialog">×</button></div>
+      <label>Nama Member<input id="memberName" required maxlength="70" placeholder="Nama staf"></label>
+      <label>Username<input id="memberUsername" required minlength="3" maxlength="24" pattern="[A-Za-z0-9._-]+" placeholder="contoh: kasir01"></label>
+      <label>Password<input id="memberPassword" type="password" required minlength="8" placeholder="Minimal 8 karakter"></label>
+      <p class="muted small">Simpan username dan password untuk diberikan kepada member.</p>
+      <p id="memberFormError" class="error"></p><button class="primary full" type="submit">Buat Akun</button>
+    </form>
+  </dialog>
+
+  <dialog id="paymentDialog" class="modal payment-modal">
+    <form id="paymentForm" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">PEMBAYARAN</div><h3>Selesaikan Transaksi</h3></div><button type="button" class="icon-btn" data-close="paymentDialog">×</button></div>
+      <div class="payment-total"><small>Total tagihan</small><strong id="paymentTotal">Rp0</strong></div>
+      <label>Metode Pembayaran<select id="paymentMethod"><option value="cash">Cash</option><option value="qris">QRIS</option></select></label>
+      <div id="cashFields"><label>Uang diterima (Rp)<input id="cashReceived" type="number" min="0" step="1" placeholder="Masukkan nominal"></label><div class="total-line"><span>Kembalian</span><b id="cashChange">Rp0</b></div></div>
+      <div id="qrisFields" class="qris-box hidden"><img src="qris.jpg" alt="QRIS RAJA BUNGA ANGGREK" onerror="this.style.display='none'"><p class="muted small">Pastikan file qris.jpg adalah QRIS resmi toko. Konfirmasi pembayaran secara manual sebelum menyelesaikan transaksi.</p></div>
+      <p id="paymentError" class="error"></p><button class="primary full" type="submit">Selesaikan Pembayaran</button>
+    </form>
+  </dialog>
+
+  <dialog id="receiptDialog" class="modal">
+    <div class="receipt" id="receiptContent"></div>
+    <div class="receipt-actions"><button id="printReceipt" class="secondary">Cetak Struk</button><button class="primary" data-close="receiptDialog">Selesai</button></div>
+  </dialog>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+  <script src="app.js"></script>
+</body></html>
